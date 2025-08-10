@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국어 배우기 - Learn Korean for Nepali Speakers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo-section">
+                    <div class="logo">한국어</div>
+                    <h1>Learn Korean</h1>
+                    <p>Master Korean language with interactive lessons designed for Nepali speakers</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="google-login-btn" onclick="signInWithGoogle()">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Continue with Google
+                    </div>
+                    <div class="demo-login-btn" onclick="continueAsGuest()">
+                        Continue as Guest
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="main-screen" class="screen">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="logo-small">한국어</div>
+                    <div class="user-info">
+                        <div class="streak">🔥 <span id="streak-count">0</span></div>
+                        <div class="xp">⭐ <span id="xp-count">0</span> XP</div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="profile-btn" onclick="showProfile()">
+                        <div class="avatar" id="user-avatar">👤</div>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-screen="home" onclick="showScreen('home')">
+                    <div class="nav-icon">🏠</div>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-screen="lessons" onclick="showScreen('lessons')">
+                    <div class="nav-icon">📚</div>
+                    <span>Lessons</span>
+                </button>
+                <button class="nav-btn" data-screen="practice" onclick="showScreen('practice')">
+                    <div class="nav-icon">💪</div>
+                    <span>Practice</span>
+                </button>
+                <button class="nav-btn" data-screen="games" onclick="showScreen('games')">
+                    <div class="nav-icon">🎮</div>
+                    <span>Games</span>
+                </button>
+                <button class="nav-btn" data-screen="progress" onclick="showScreen('progress')">
+                    <div class="nav-icon">📊</div>
+                    <span>Progress</span>
+                </button>
+            </nav>
+
+            <!-- Home Screen -->
+            <div id="home" class="content-screen active">
+                <div class="container">
+                    <div class="welcome-section">
+                        <h2>Welcome back! <span id="welcome-name"></span></h2>
+                        <p>Continue your Korean learning journey</p>
+                    </div>
+
+                    <div class="daily-goal">
+                        <h3>Today's Goal</h3>
+                        <div class="goal-progress">
+                            <div class="goal-bar">
+                                <div class="goal-fill" id="daily-progress-bar"></div>
+                            </div>
+                            <span id="daily-progress-text">0/50 XP</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <div class="action-card" onclick="startQuickLesson()">
+                            <div class="action-icon">⚡</div>
+                            <div class="action-content">
+                                <h4>Quick Lesson</h4>
+                                <p>5 minutes</p>
+                            </div>
+                        </div>
+                        <div class="action-card" onclick="showScreen('games')">
+                            <div class="action-icon">🎯</div>
+                            <div class="action-content">
+                                <h4>Speed Tap</h4>
+                                <p>Earn points</p>
+                            </div>
+                        </div>
+                        <div class="action-card" onclick="startReview()">
+                            <div class="action-icon">🔄</div>
+                            <div class="action-content">
+                                <h4>Review</h4>
+                                <p>Practice words</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-topics">
+                        <h3>Continue Learning</h3>
+                        <div class="topic-cards" id="recent-topics-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Screen -->
+            <div id="lessons" class="content-screen">
+                <div class="container">
+                    <h2>Learning Topics</h2>
+                    <div class="topics-grid" id="topics-grid"></div>
+                </div>
+            </div>
+
+            <!-- Practice Screen -->
+            <div id="practice" class="content-screen">
+                <div class="container">
+                    <h2>Practice Activities</h2>
+                    <div class="practice-options">
+                        <div class="practice-card" onclick="startFlashcards()">
+                            <div class="practice-icon">📱</div>
+                            <h3>Flashcards</h3>
+                            <p>Review vocabulary with interactive cards</p>
+                        </div>
+                        <div class="practice-card" onclick="startQuiz()">
+                            <div class="practice-icon">❓</div>
+                            <h3>Quiz</h3>
+                            <p>Test your knowledge with multiple choice</p>
+                        </div>
+                        <div class="practice-card" onclick="startTyping()">
+                            <div class="practice-icon">⌨️</div>
+                            <h3>Typing Practice</h3>
+                            <p>Practice writing Korean words</p>
+                        </div>
+                        <div class="practice-card" onclick="startListening()">
+                            <div class="practice-icon">👂</div>
+                            <h3>Listening Match</h3>
+                            <p>Match sounds with words</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Games Screen -->
+            <div id="games" class="content-screen">
+                <div class="container">
+                    <h2>Learning Games</h2>
+                    <div class="game-card featured" onclick="startSpeedTap()">
+                        <div class="game-header">
+                            <h3>⚡ Speed Tap</h3>
+                            <div class="high-score">High Score: <span id="speed-tap-high-score">0</span></div>
+                        </div>
+                        <p>Tap the correct Korean word as fast as you can! Earn points for correct answers.</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Screen -->
+            <div id="progress" class="content-screen">
+                <div class="container">
+                    <h2>Your Progress</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-xp">0</div>
+                            <div class="stat-label">Total XP</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="words-learned">0</div>
+                            <div class="stat-label">Words Learned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="current-streak">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="lessons-completed">0</div>
+                            <div class="stat-label">Lessons Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-chart">
+                        <h3>14-Day Progress</h3>
+                        <div class="chart-container">
+                            <canvas id="progressChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="achievements">
+                        <h3>Achievements</h3>
+                        <div class="achievement-list" id="achievement-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Modals -->
+        <div id="flashcard-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Flashcards</h3>
+                    <button class="close-btn" onclick="closeModal('flashcard-modal')">&times;</button>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-front">
+                            <div class="korean-text" id="flashcard-korean"></div>
+                            <div class="romanization" id="flashcard-romanization"></div>
+                            <button class="speak-btn" onclick="speakKorean(event)">🔊</button>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="translation" id="flashcard-nepali"></div>
+                            <div class="translation-english" id="flashcard-english"></div>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="control-btn" onclick="previousCard()">← Previous</button>
+                        <span id="flashcard-counter">1/10</span>
+                        <button class="control-btn" onclick="nextCard()">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Quiz</h3>
+                    <button class="close-btn" onclick="closeModal('quiz-modal')">&times;</button>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quiz-progress"></div>
+                        </div>
+                        <span id="quiz-counter">1/10</span>
+                    </div>
+                    <div class="quiz-question">
+                        <div class="question-text" id="quiz-question"></div>
+                        <button class="speak-btn" onclick="speakQuizKorean()" id="quiz-speak-btn">🔊</button>
+                    </div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                    <div class="quiz-result" id="quiz-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="speed-tap-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚡ Speed Tap</h3>
+                    <button class="close-btn" onclick="closeModal('speed-tap-modal')">&times;</button>
+                </div>
+                <div class="speed-tap-container">
+                    <div class="game-stats">
+                        <div class="stat">Score: <span id="game-score">0</span></div>
+                        <div class="stat">Time: <span id="game-time">30</span>s</div>
+                        <div class="stat">Combo: <span id="game-combo">0</span></div>
+                    </div>
+                    <div class="game-question">
+                        <div class="target-word" id="target-word"></div>
+                        <div class="target-meaning" id="target-meaning"></div>
+                    </div>
+                    <div class="game-options" id="game-options"></div>
+                    <div class="game-start-screen" id="game-start-screen">
+                        <h4>Ready to play?</h4>
+                        <p>Tap the correct Korean word for each meaning!</p>
+                        <button class="start-game-btn" onclick="startGame()">Start Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Detail Modal -->
+        <div id="topic-detail-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="topic-detail-title"></h3>
+                    <button class="close-btn" onclick="closeModal('topic-detail-modal')">&times;</button>
+                </div>
+                <div class="topic-detail-container">
+                    <div class="word-list" id="topic-words"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
